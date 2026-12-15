@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="deck">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,50 +11,82 @@
 
 <main>
 
-  <div class="wrap"><p class="back"><a href="index.html">All work</a></p>
+  <section class="slide slide--head">
+    <div class="wrap">
+      <p class="back"><a href="index.html">All work</a></p>
+      <h1 style="view-transition-name: vt-hadayahome">HadayaHome</h1>
+      <p class="stack">C#, ASP.NET Core, EF Core, SQL Server, ASP.NET Identity, Swagger</p>
+      <p class="cue">Swipe or scroll &darr;</p>
+    </div>
+  </section>
 
-  </div><header class="page-head"><div class="wrap">
-    <h1 style="view-transition-name: vt-hadayahome">HadayaHome</h1>
-    <p class="stack">C#, ASP.NET Core, EF Core, SQL Server, ASP.NET Identity, Swagger</p>
-  </div></header><div class="wrap">
+  <section class="slide">
+    <div class="wrap">
+      <h2>What it is</h2>
+      <p class="lead">An API for a gift shop. It covers the catalogue, a cart, orders and user accounts, with the admin-only routes for managing products.</p>
+      <p>Products are public to read and only an Admin can create, update or delete them. A signed-in customer can add items to a cart, change quantities, place an order and follow its status. Accounts are handled by ASP.NET Identity, so registration, sign-in and roles come from the framework rather than from hand-written user tables.</p>
+    </div>
+  </section>
 
-  <p>An API for a gift shop. It covers the catalogue, a cart, orders and user accounts, with the admin-only routes for managing products.</p>
+  <section class="slide">
+    <div class="wrap">
+      <h2>Controllers and services</h2>
+      <p>Four controllers: <code>UserController</code>, <code>ProductController</code>, <code>OrderController</code> and <code>CartController</code>. Each one talks to a service behind an interface (<code>IUserService</code>, <code>IProductService</code>, <code>IOrderService</code>, <code>ICartItemService</code>), so the controller only handles the request and the service holds the logic.</p>
+    </div>
+  </section>
 
-  <h2>What it does</h2>
-  <p>Products are public to read and only an Admin can create, update or delete them. A signed-in customer can add items to a cart, change quantities, place an order and follow its status. Accounts are handled by ASP.NET Identity, so registration, sign-in and roles come from the framework rather than from hand-written user tables.</p>
+  <section class="slide">
+    <div class="wrap">
+      <h2>Data access</h2>
+      <p>A <code>GenericRepository&lt;T&gt;</code> over EF Core plus specific repositories for orders and cart items. A <code>WorkFlow</code> class exposes them together and owns the single <code>SaveChangesAsync</code>, which is the unit of work. DTOs keep the entities off the wire, and a custom exception middleware turns thrown errors into JSON.</p>
+    </div>
+  </section>
 
-  <h2>How it is built</h2>
-  <p>Four controllers: <code>UserController</code>, <code>ProductController</code>, <code>OrderController</code> and <code>CartController</code>. Each one talks to a service behind an interface (<code>IUserService</code>, <code>IProductService</code>, <code>IOrderService</code>, <code>ICartItemService</code>), so the controller only handles the request and the service holds the logic.</p>
-  <p>Data access is a <code>GenericRepository&lt;T&gt;</code> over EF Core plus specific repositories for orders and cart items. A <code>WorkFlow</code> class exposes them together and owns the single <code>SaveChangesAsync</code>, which is the unit of work. DTOs keep the entities off the wire, and a custom exception middleware turns thrown errors into JSON.</p>
+  <section class="slide">
+    <div class="wrap">
+      <h2>Endpoints, products and orders</h2>
+      <dl class="endpoints">
+        <dt>Products</dt>
+        <dd><code>GET /api/products</code>, <code>GET /api/products/{id}</code>, <code>POST /api/products/admin</code>, <code>PUT /api/products/admin/{id}</code>, <code>DELETE /api/products/admin/{id}</code></dd>
+        <dt>Orders</dt>
+        <dd><code>GET /api/orders</code>, <code>GET /api/orders/{id}</code>, <code>POST /api/orders</code>, <code>PUT /api/orders/{id}/status</code></dd>
+      </dl>
+    </div>
+  </section>
 
-  <h2>Endpoints</h2>
-  <dl class="endpoints">
-    <dt>Products</dt>
-    <dd><code>GET /api/products</code>, <code>GET /api/products/{id}</code>, <code>POST /api/products/admin</code>, <code>PUT /api/products/admin/{id}</code>, <code>DELETE /api/products/admin/{id}</code></dd>
-    <dt>Orders</dt>
-    <dd><code>GET /api/orders</code>, <code>GET /api/orders/{id}</code>, <code>POST /api/orders</code>, <code>PUT /api/orders/{id}/status</code></dd>
-    <dt>Cart</dt>
-    <dd><code>GET /api/cart</code>, <code>POST /api/cart/items</code>, <code>PUT /api/cart/items/{id}</code>, <code>DELETE /api/cart/items/{id}</code></dd>
-    <dt>Users</dt>
-    <dd><code>POST /api/user/register</code>, <code>POST /api/user/login</code>, <code>GET /api/user/profile</code>, <code>GET /api/user</code>, <code>GET /api/user/{id}</code>, <code>GET /api/user/email/{email}</code>, <code>PUT /api/user/{id}</code>, <code>DELETE /api/user/{id}</code></dd>
-  </dl>
-  <p>Everything except product browsing and register/login requires a signed-in user; the admin product routes also require the Admin role.</p>
+  <section class="slide">
+    <div class="wrap">
+      <h2>Endpoints, cart and users</h2>
+      <dl class="endpoints">
+        <dt>Cart</dt>
+        <dd><code>GET /api/cart</code>, <code>POST /api/cart/items</code>, <code>PUT /api/cart/items/{id}</code>, <code>DELETE /api/cart/items/{id}</code></dd>
+        <dt>Users</dt>
+        <dd><code>POST /api/user/register</code>, <code>POST /api/user/login</code>, <code>GET /api/user/profile</code>, <code>GET /api/user</code>, <code>GET /api/user/{id}</code>, <code>GET /api/user/email/{email}</code>, <code>PUT /api/user/{id}</code>, <code>DELETE /api/user/{id}</code></dd>
+      </dl>
+      <p>Everything except product browsing and register/login requires a signed-in user; the admin product routes also require the Admin role.</p>
+    </div>
+  </section>
 
-  <h2>Running it</h2>
-  <ol class="steps">
-    <li>Install the .NET 10 SDK and have a SQL Server instance available.</li>
-    <li>Point <code>ConnectionStrings:DefaultConnection</code> in <code>appsettings.json</code> at your database.</li>
-    <li>Apply the migrations in the <code>Migrations</code> folder (<code>dotnet ef database update</code>).</li>
-    <li><code>dotnet run</code>. In Development, Swagger is served at <code>/swagger</code>.</li>
-  </ol>
+  <section class="slide">
+    <div class="wrap">
+      <h2>Running it</h2>
+      <ol class="steps">
+        <li>Install the .NET 10 SDK and have a SQL Server instance available.</li>
+        <li>Point <code>ConnectionStrings:DefaultConnection</code> in <code>appsettings.json</code> at your database.</li>
+        <li>Apply the migrations in the <code>Migrations</code> folder (<code>dotnet ef database update</code>).</li>
+        <li><code>dotnet run</code>. In Development, Swagger is served at <code>/swagger</code>.</li>
+      </ol>
+    </div>
+  </section>
 
-  <p class="repo-link"><a href="https://github.com/moh792/HadayaHome">Code on GitHub</a></p>
-
-  </div>
-
-  <footer class="site-foot"><div class="wrap">
-    <p>Mohamed Ayman, Cairo, Egypt</p>
-  </div></footer>
+  <section class="slide slide--foot">
+    <div class="wrap">
+      <h2>Code</h2>
+      <p class="repo-link"><a href="https://github.com/moh792/HadayaHome">github.com/moh792/HadayaHome</a></p>
+      <p>Questions about it? Message me on <a href="https://wa.me/201013048600">WhatsApp, 01013048600</a>.</p>
+      <p class="foot-line">Mohamed Ayman, Cairo, Egypt</p>
+    </div>
+  </section>
 
 </main>
 
