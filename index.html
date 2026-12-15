@@ -12,19 +12,20 @@
 
 <main>
 
-  <header class="intro"><div class="wrap">
-    <h1>Mohamed Ayman</h1>
+  <header class="intro">
+    <div class="band" aria-hidden="true"></div><div class="wrap">
+    <h1><span class="mask"><span>Mohamed Ayman</span></span></h1>
     <p class="role">Software Engineer</p>
     <p class="spec">Backend APIs in ASP.NET Core and C#, operating systems work in C, and machine learning in Python.</p>
   </div></header>
 
   <div class="wrap">
-  <section class="lede">
+  <section class="lede reveal">
     <p>I'm a third-year computer science student at Ain Shams University in Cairo, and I build things on both sides of the stack.</p>
     <p>I'm looking for freelance work and internships. I reply quickly.</p>
   </section>
 
-  <section class="work">
+  <section class="work reveal">
     <h2>Work</h2>
 
     <article>
@@ -52,14 +53,14 @@
     </article>
   </section>
 
-  <section class="about">
+  <section class="about reveal">
     <h2>About</h2>
     <p>Most of my work is on the server: the data model, the API layer, and keeping the pieces apart so the code stays easy to change.</p>
     <p>Outside these projects, my course work includes a small operating system kernel in C: a user-level heap allocator, a shared memory manager, a page fault handler and locks.</p>
     <p>I'm in my third year at Ain Shams University, and I'm looking for freelance work or an internship where I can work on a real codebase.</p>
   </section>
 
-  <section class="contact">
+  <section class="contact reveal">
     <h2>Contact</h2>
     <p>Message me on <a href="https://wa.me/201013048600">WhatsApp</a> at 01013048600, on <a href="https://www.freelancer.com/u/M2Ayman">Freelancer</a>, or on <a href="https://github.com/moh792">GitHub</a>. I answer messages quickly, so ask anything before you commit to a project.</p>
   </section>
@@ -71,6 +72,26 @@
   </div></footer>
 
 </main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets = document.querySelectorAll('.slide, .intro, .reveal');
+  root.classList.add('js');
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.intersectionRatio > 0.2) { entry.target.classList.add('in'); }
+      else if (entry.intersectionRatio < 0.05) { entry.target.classList.remove('in'); }
+    });
+  }, { threshold: [0, 0.05, 0.2, 0.5] });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
 
 </body>
 </html>
