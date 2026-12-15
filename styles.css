@@ -463,12 +463,17 @@ html.deck main { padding: 0; }
 .js .slide--foot.in .band,
 .js .intro.in .band { transform: translateY(0); }
 
-/* the head slide's type waits for the band */
-.js .slide--head.in .wrap > *:nth-child(1) { transition-delay: 0.34s; }
-.js .slide--head.in .wrap > *:nth-child(2) { transition-delay: 0.2s; }
-.js .slide--head.in .wrap > *:nth-child(3) { transition-delay: 0.46s; }
-.js .slide--head.in .wrap > *:nth-child(4) { transition-delay: 0.56s; }
-.js .slide--head.in .mask > span { transition-delay: 0.24s; }
+/* the type waits until the red has arrived under it */
+.js .slide--head.in .wrap > *:nth-child(1),
+.js .intro.in .wrap > *:nth-child(1) { transition-delay: 0.5s; }
+.js .slide--head.in .wrap > *:nth-child(2),
+.js .intro.in .wrap > *:nth-child(2) { transition-delay: 0.62s; }
+.js .slide--head.in .wrap > *:nth-child(3),
+.js .intro.in .wrap > *:nth-child(3) { transition-delay: 0.72s; }
+.js .slide--head.in .wrap > *:nth-child(4),
+.js .intro.in .wrap > *:nth-child(4) { transition-delay: 0.8s; }
+.js .slide--head.in .mask > span,
+.js .intro.in .mask > span { transition-delay: 0.42s; }
 
 /* the index: project rows move, not just recolour */
 .work article { position: relative; transition: transform 0.4s var(--ease); }
@@ -508,3 +513,7 @@ html.deck main { padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* the headline is driven by its mask alone, not by the block fade as well */
+.js .slide .wrap > h1,
+.js .intro .wrap > h1 { opacity: 1; transform: none; transition: none; }
