@@ -1,11 +1,14 @@
 /* Mohamed Ayman, portfolio. Plain CSS, no framework, no build step. */
 
 :root {
-  --ink: #111111;
+  --red: #d6202a;
+  --red-dark: #b3181f;
+  --ink: #141414;
   --soft: #333333;
   --muted: #6b6b6b;
-  --rule: #e4e4e4;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --col: 640px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,107 +26,209 @@ body {
 }
 
 main {
-  max-width: 640px;
+  max-width: var(--col);
   margin: 0 auto;
-  padding: 72px 24px 64px;
+  padding: 0 24px 64px;
 }
 
-a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
+a { color: var(--red); text-decoration: none; border-bottom: 1px solid rgba(214, 32, 42, 0.35); }
+a:hover { border-bottom-color: var(--red); color: var(--red-dark); }
 
-a:hover { text-decoration-thickness: 2px; }
-
-a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 p { margin: 0 0 1.1em; }
 
-h1, h2, h3 {
-  color: var(--ink);
-  margin: 0;
-  line-height: 1.2;
+h1, h2, h3 { margin: 0; line-height: 1.1; color: var(--ink); }
+
+/* ---------- the red band ---------- */
+
+.intro,
+.page-head {
+  margin-inline: calc(50% - 50vw);
+  padding: 56px max(24px, calc(50vw - var(--col) / 2)) 72px;
+  background: var(--red);
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
 }
 
-h1 {
-  font-size: 2.75rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+.intro h1,
+.page-head h1 {
+  color: #ffffff;
+  font-size: clamp(2.1rem, 7vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.98;
 }
 
 .role {
-  font-size: 1.125rem;
-  color: var(--muted);
-  margin: 8px 0 32px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  margin: 18px 0 0;
 }
 
-.intro p { font-size: 1.0625rem; }
+.spec {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 10px 0 0;
+  max-width: 46ch;
+}
+
+/* ---------- body copy ---------- */
+
+.lede { padding-top: 40px; }
+
+.lede p, .about p, .contact p { font-size: 1.0625rem; }
 
 h2 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin: 0 0 24px;
+  display: inline-block;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  margin: 0 0 26px;
 }
 
 .work, .about, .contact { margin-top: 64px; }
 
-article + article { margin-top: 40px; }
+article + article { margin-top: 44px; }
 
 h3 {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  border-left: 6px solid var(--red);
+  padding-left: 14px;
+  margin-bottom: 10px;
 }
 
-h3 a { text-decoration: none; }
-
-h3 a:hover { text-decoration: underline; }
+h3 a { color: var(--ink); border-bottom: none; }
+h3 a:hover { color: var(--red); }
 
 .stack {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--muted);
   margin: 0 0 10px;
+  padding-left: 20px;
 }
 
 article p:last-child { margin-bottom: 0; }
 
-.about p, .contact p { font-size: 1.0625rem; }
-
 footer {
-  margin-top: 72px;
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
+  margin: 72px calc(50% - 50vw) 0;
+  padding: 40px max(24px, calc(50vw - var(--col) / 2)) 44px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%);
 }
 
 footer p {
-  font-size: 0.875rem;
-  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffffff;
   margin: 0;
 }
+
+/* ---------- project pages ---------- */
+
+@view-transition { navigation: auto; }
+
+::view-transition-group(*) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.back {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 28px;
+  padding-top: 28px;
+}
+
+.back a { border-bottom: none; }
+
+main > h2 { margin-top: 44px; }
+main > p:first-of-type { font-size: 1.125rem; color: var(--ink); }
+
+.endpoints { margin: 0 0 1.2em; }
+
+.endpoints dt {
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 1em;
+}
+
+.endpoints dd {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  color: var(--soft);
+  padding-left: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.8125em;
+  background: #f7f4f3;
+  color: #8f1419;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.steps { padding-left: 1.25em; margin: 0 0 1.2em; }
+.steps li { margin-bottom: 0.45em; }
+.steps li::marker { color: var(--red); font-weight: 700; }
+
+.repo-link { margin-top: 44px; font-weight: 800; text-transform: uppercase; font-size: 0.875rem; letter-spacing: 0.08em; }
+
+/* ---------- phone ---------- */
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
 
-  main { padding: 44px 20px 48px; }
+  main { padding: 0 20px 48px; }
 
-  h1 { font-size: 2rem; }
+  .intro, .page-head {
+    padding: 40px max(20px, calc(50vw - var(--col) / 2)) 56px;
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  }
 
-  .role { font-size: 1rem; margin-bottom: 24px; }
+  .role { font-size: 0.9375rem; letter-spacing: 0.12em; }
+  .spec { font-size: 0.9375rem; }
 
-  .intro p, .about p, .contact p { font-size: 1rem; }
+  .lede { padding-top: 32px; }
+  .lede p, .about p, .contact p { font-size: 1rem; }
 
   .work, .about, .contact { margin-top: 44px; }
+  article + article { margin-top: 34px; }
+  h3 { font-size: 1.0625rem; }
+  .stack { padding-left: 20px; }
 
-  article + article { margin-top: 32px; }
+  footer {
+    margin-top: 48px;
+    padding: 32px max(20px, calc(50vw - var(--col) / 2)) 36px;
+  }
+}
 
-  h2 { margin-bottom: 18px; }
+/* text on the red band: white throughout for contrast */
+.intro .spec,
+.page-head .stack,
+footer p,
+.role { color: #ffffff; }
 
-  footer { margin-top: 48px; }
+.page-head .stack {
+  font-weight: 600;
+  opacity: 1;
 }
