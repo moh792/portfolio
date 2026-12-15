@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="deck">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,45 +11,63 @@
 
 <main>
 
-  <div class="wrap"><p class="back"><a href="index.html">All work</a></p>
+  <section class="slide slide--head">
+    <div class="wrap">
+      <p class="back"><a href="index.html">All work</a></p>
+      <h1 style="view-transition-name: vt-a3melehh">A3melEhh</h1>
+      <p class="stack">C#, .NET 10, EF Core, SQL Server, Swagger</p>
+      <p class="cue">Swipe or scroll &darr;</p>
+    </div>
+  </section>
 
-  </div><header class="page-head"><div class="wrap">
-    <h1 style="view-transition-name: vt-a3melehh">A3melEhh</h1>
-    <p class="stack">C#, .NET 10, EF Core, SQL Server, Swagger</p>
-  </div></header><div class="wrap">
+  <section class="slide">
+    <div class="wrap">
+      <h2>What it is</h2>
+      <p class="lead">A task and event management API, and the first web API I built. Tasks carry a deadline and a completion flag; events group tasks and carry a time, a place in the schedule and their own flags.</p>
+      <p>A task can belong to an event or stand alone as a general task, and a task read through an event brings back its event's title.</p>
+    </div>
+  </section>
 
-  <p>A task and event management API, and the first web API I built. Tasks carry a deadline and a completion flag; events group tasks and carry a time, a place in the schedule and their own flags.</p>
+  <section class="slide">
+    <div class="wrap">
+      <h2>How it is built</h2>
+      <p>Two controllers over one EF Core context: <code>task_controller</code> and <code>events_controller</code>. The relationship between <code>task_to_be_done</code> and <code>Events</code> is a foreign key, and the migrations folder records the two changes that made each side optional, so a task without an event and an event without tasks are both valid.</p>
+      <p>Requests and responses use DTOs rather than the entities, which keeps the JSON flat and avoids cycles when an event returns its tasks. A single exception middleware wraps the pipeline: anything unhandled is logged and returned as a JSON error instead of a stack trace.</p>
+    </div>
+  </section>
 
-  <h2>What it does</h2>
-  <p>You can create tasks and events, list them, look a task up by its deadline and an event up by its title, update either, and delete either. A task can belong to an event or stand alone as a general task, and a task read through an event brings back its event's title.</p>
+  <section class="slide">
+    <div class="wrap">
+      <h2>Endpoints</h2>
+      <dl class="endpoints">
+        <dt>Tasks</dt>
+        <dd><code>GET /api/task_controller</code>, <code>GET /api/task_controller/{deadline}</code>, <code>POST /api/task_controller</code>, <code>PUT /api/task_controller/{id}</code>, <code>DELETE /api/task_controller/{id}</code></dd>
+        <dt>Events</dt>
+        <dd><code>GET /api/events_controller</code>, <code>GET /api/events_controller/{name}</code>, plus create, update and delete</dd>
+      </dl>
+    </div>
+  </section>
 
-  <h2>How it is built</h2>
-  <p>Two controllers over one EF Core context: <code>task_controller</code> and <code>events_controller</code>. The relationship between <code>task_to_be_done</code> and <code>Events</code> is a foreign key, and the migrations folder records the two changes that made each side optional, so a task without an event and an event without tasks are both valid.</p>
-  <p>Requests and responses use DTOs rather than the entities, which keeps the JSON flat and avoids cycles when an event returns its tasks. A single exception middleware wraps the pipeline: anything unhandled is logged and returned as a JSON error instead of a stack trace.</p>
+  <section class="slide">
+    <div class="wrap">
+      <h2>Running it</h2>
+      <ol class="steps">
+        <li>Install the .NET 10 SDK and have a SQL Server instance available.</li>
+        <li>Set the <code>DefaultConnection</code> string in <code>appsettings.json</code>.</li>
+        <li>Apply the migrations (<code>dotnet ef database update</code>).</li>
+        <li><code>dotnet run</code>, then open Swagger at <code>/swagger</code> in Development.</li>
+      </ol>
+    </div>
+  </section>
 
-  <h2>Endpoints</h2>
-  <dl class="endpoints">
-    <dt>Tasks</dt>
-    <dd><code>GET /api/task_controller</code>, <code>GET /api/task_controller/{deadline}</code>, <code>POST /api/task_controller</code>, <code>PUT /api/task_controller/{id}</code>, <code>DELETE /api/task_controller/{id}</code></dd>
-    <dt>Events</dt>
-    <dd><code>GET /api/events_controller</code>, <code>GET /api/events_controller/{name}</code>, plus create, update and delete</dd>
-  </dl>
-
-  <h2>Running it</h2>
-  <ol class="steps">
-    <li>Install the .NET 10 SDK and have a SQL Server instance available.</li>
-    <li>Set the <code>DefaultConnection</code> string in <code>appsettings.json</code>.</li>
-    <li>Apply the migrations (<code>dotnet ef database update</code>).</li>
-    <li><code>dotnet run</code>, then open Swagger at <code>/swagger</code> in Development.</li>
-  </ol>
-
-  <p class="repo-link"><a href="https://github.com/moh792/A3melEhh">Code on GitHub</a></p>
-
-  </div>
-
-  <footer class="site-foot"><div class="wrap">
-    <p>Mohamed Ayman, Cairo, Egypt</p>
-  </div></footer>
+  <section class="slide slide--foot">
+    <div class="wrap">
+      <h2>Code</h2>
+      <p class="repo-link"><a href="https://github.com/moh792/A3melEhh">github.com/moh792/A3melEhh</a></p>
+      <p>Questions about it? Message me on <a href="https://wa.me/201013048600">WhatsApp, 01013048600</a>.</p>
+      <p class="foot-line">Mohamed Ayman, Cairo, Egypt</p>
+    </div>
+  </section>
 
 </main>
 
