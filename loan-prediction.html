@@ -12,9 +12,10 @@
 <main>
 
   <section class="slide slide--head">
+    <div class="band" aria-hidden="true"></div>
     <div class="wrap">
       <p class="back"><a href="index.html">All work</a></p>
-      <h1 style="view-transition-name: vt-loan">Loan_Prediction_App</h1>
+      <h1 style="view-transition-name: vt-loan"><span class="mask"><span>Loan_Prediction_App</span></span></h1>
       <p class="stack">Python, pandas, scikit-learn, Streamlit, Plotly</p>
       <p class="cue">Swipe or scroll &darr;</p>
     </div>
@@ -70,6 +71,7 @@
   </section>
 
   <section class="slide slide--foot">
+    <div class="band" aria-hidden="true"></div>
     <div class="wrap">
       <h2>Code</h2>
       <p class="repo-link"><a href="https://github.com/moh792/Loan_Prediction_App">github.com/moh792/Loan_Prediction_App</a></p>
@@ -79,6 +81,26 @@
   </section>
 
 </main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets = document.querySelectorAll('.slide, .intro, .reveal');
+  root.classList.add('js');
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.intersectionRatio > 0.2) { entry.target.classList.add('in'); }
+      else if (entry.intersectionRatio < 0.05) { entry.target.classList.remove('in'); }
+    });
+  }, { threshold: [0, 0.05, 0.2, 0.5] });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
 
 </body>
 </html>
