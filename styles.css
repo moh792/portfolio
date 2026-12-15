@@ -15,7 +15,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
 }
 
 body {
@@ -28,10 +27,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-main {
+main { padding: 0 0 64px; }
+
+.wrap {
   max-width: var(--col);
   margin: 0 auto;
-  padding: 0 24px 64px;
+  padding-inline: 24px;
 }
 
 a { color: var(--red); text-decoration: none; border-bottom: 1px solid rgba(214, 32, 42, 0.35); }
@@ -39,7 +40,7 @@ a:hover { border-bottom-color: var(--red); color: var(--red-dark); }
 
 a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
-p { margin: 0 0 1.1em; }
+p { margin: 0 0 1.1em; overflow-wrap: break-word; }
 
 h1, h2, h3 { margin: 0; line-height: 1.1; color: var(--ink); }
 
@@ -47,8 +48,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; color: var(--ink); }
 
 .intro,
 .page-head {
-  margin-inline: calc(50% - 50vw);
-  padding: 56px max(24px, calc(50vw - var(--col) / 2)) 72px;
+  padding: 56px 0 72px;
   background: var(--red);
   color: #ffffff;
   clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
@@ -125,8 +125,8 @@ h3 a:hover { color: var(--red); }
 article p:last-child { margin-bottom: 0; }
 
 footer {
-  margin: 72px calc(50% - 50vw) 0;
-  padding: 40px max(24px, calc(50vw - var(--col) / 2)) 44px;
+  margin: 72px 0 0;
+  padding: 40px 0 44px;
   background: var(--red);
   clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%);
 }
@@ -182,6 +182,7 @@ main > p:first-of-type { font-size: 1.125rem; color: var(--ink); }
 }
 
 code {
+  overflow-wrap: anywhere;
   font-family: var(--mono);
   font-size: 0.8125em;
   background: #f7f4f3;
@@ -201,10 +202,11 @@ code {
 @media (max-width: 560px) {
   body { font-size: 16px; }
 
-  main { padding: 0 20px 48px; }
+  main { padding: 0 0 48px; }
+  .wrap { padding-inline: 20px; }
 
   .intro, .page-head {
-    padding: 40px max(20px, calc(50vw - var(--col) / 2)) 56px;
+    padding: 40px 0 56px;
     clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
   }
 
@@ -221,7 +223,7 @@ code {
 
   footer {
     margin-top: 48px;
-    padding: 32px max(20px, calc(50vw - var(--col) / 2)) 36px;
+    padding: 32px 0 36px;
   }
 }
 
