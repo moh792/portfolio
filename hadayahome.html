@@ -96,8 +96,24 @@
 (function () {
   var root = document.documentElement;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var targets = document.querySelectorAll('.slide, .intro, .reveal');
   root.classList.add('js');
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset || 0;
+    var hero = document.querySelector('.intro');
+    if (hero) {
+      var hh = hero.offsetHeight || 1;
+      root.style.setProperty('--p', Math.min(1, y / hh).toFixed(4));
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+
+  var targets = document.querySelectorAll('.slide, .intro, .reveal');
   if (!('IntersectionObserver' in window)) {
     targets.forEach(function (el) { el.classList.add('in'); });
     return;
