@@ -242,3 +242,137 @@ footer p,
   font-weight: 600;
   opacity: 1;
 }
+
+/* ---------- project pages: one slide per screen ---------- */
+
+html.deck { scroll-snap-type: y mandatory; }
+
+html.deck main { padding: 0; }
+
+.slide {
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.slide > .wrap { width: 100%; }
+
+.slide h2 { margin-bottom: 18px; }
+
+.slide .lead { font-size: 1.0625rem; color: var(--ink); }
+
+/* the opening slide, on the red band */
+
+.slide--head {
+  background: var(--red);
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+}
+
+.slide--head h1 {
+  color: #ffffff;
+  font-size: clamp(1.6rem, 6.2vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.slide--head .stack { color: #ffffff; font-weight: 600; padding-left: 0; margin-top: 16px; }
+
+.slide--head .back { margin: 0 0 26px; padding-top: 0; }
+.slide--head .back a { color: #ffffff; border-bottom-color: rgba(255, 255, 255, 0.55); }
+.slide--head .back a:hover { color: #ffffff; border-bottom-color: #ffffff; }
+
+.cue {
+  margin: 30px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* the closing slide, on the red band */
+
+.slide--foot {
+  background: var(--red);
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 100%);
+}
+
+.slide--foot h2 { background: #ffffff; color: var(--red); }
+.slide--foot p { color: #ffffff; }
+.slide--foot a { color: #ffffff; border-bottom-color: rgba(255, 255, 255, 0.55); }
+.slide--foot a:hover { color: #ffffff; border-bottom-color: #ffffff; }
+.slide--foot .repo-link { margin-top: 4px; }
+
+/* a real screenshot of the software */
+
+.shot { margin: 0; }
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e6dcdb;
+  background: #f7f4f3;
+}
+
+.shot figcaption {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .slide { padding: 40px 0; }
+  .slide--head { clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%); }
+  .slide .lead { font-size: 1rem; }
+  .cue { margin-top: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.deck { scroll-snap-type: y proximity; }
+}
+
+.slide--foot .foot-line {
+  margin: 30px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* image slides: a wider frame, capped so the slide still fits one screen */
+
+.slide--shot .shot {
+  width: 100%;
+  max-width: min(880px, calc(60svh * var(--ar, 1.5)));
+  margin-inline: auto;
+}
+
+.shot-link { display: block; border-bottom: none; }
+.shot-link:hover { border-bottom: none; }
+
+@media (max-width: 560px) {
+  .slide--shot .wrap { padding-inline: 14px; }
+  .slide--shot .shot { max-width: 100%; }
+}
+
+.slide--shot .wrap { max-width: 880px; }
+
+/* a mouse wheel sends small steps that a hard snap can bounce back, so the
+   snap only hard-locks where a swipe can carry it: touch screens */
+@media (hover: hover) and (pointer: fine) {
+  html.deck { scroll-snap-type: y proximity; }
+}
