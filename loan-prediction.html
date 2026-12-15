@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan_Prediction_App, Mohamed Ayman</title>
+<meta name="description" content="A loan approval predictor: a scikit-learn classifier behind a Streamlit app, with a data dashboard and single and batch predictions.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main>
+
+  <p class="back"><a href="index.html">All work</a></p>
+
+  <header class="page-head">
+    <h1 style="view-transition-name: vt-loan">Loan_Prediction_App</h1>
+    <p class="stack">Python, pandas, scikit-learn, Streamlit, Plotly</p>
+  </header>
+
+  <p>A loan approval predictor, built as a university project. Two Streamlit pages: a dashboard for looking at the data, and a form that returns an approval decision with a probability.</p>
+
+  <h2>What it does</h2>
+  <p>The dashboard takes a CSV upload, shows a preview with the rows and columns you pick, and plots a scatter chart or a histogram of any numeric column. The model page takes one application from a form and returns Approved or Rejected with a confidence, and it also accepts a CSV of applications and predicts the whole batch.</p>
+
+  <h2>The pipeline</h2>
+  <ol class="steps">
+    <li>Fill missing categorical values with the most common value in the training data, and <code>Loan_Amount_Term</code> with its median; default a missing credit history to 1.</li>
+    <li>Cap outliers in <code>ApplicantIncome</code>, <code>CoapplicantIncome</code> and <code>LoanAmount</code> at 1.5 times the interquartile range, using the training quantiles.</li>
+    <li>Map the yes/no and graduate/not-graduate fields to 1 and 0, and one-hot encode <code>Property_Area</code>.</li>
+    <li>Add three engineered features: total income, loan to income, and a risk score of loan amount against income and credit history.</li>
+    <li>Scale the numeric features and predict with the saved scikit-learn model, returning <code>predict</code> and <code>predict_proba</code>.</li>
+  </ol>
+  <p>The model works from four inputs: credit history, risk score, co-applicant income and whether the property is semiurban.</p>
+
+  <h2>Running it</h2>
+  <ol class="steps">
+    <li><code>pip install streamlit pandas scikit-learn plotly joblib</code></li>
+    <li>Put the saved model, scaler, one-hot encoder and label encoder, plus the training CSV, where the script expects them.</li>
+    <li><code>streamlit run stremlit/app.py</code></li>
+  </ol>
+  <p>The saved model files and the training CSV are not in the repository, so the prediction page needs them added before it will return a result. The dashboard works from an uploaded CSV without them.</p>
+
+  <p class="repo-link"><a href="https://github.com/moh792/Loan_Prediction_App">Code on GitHub</a></p>
+
+  <footer>
+    <p>Mohamed Ayman, Cairo, Egypt</p>
+  </footer>
+
+</main>
+
+</body>
+</html>
