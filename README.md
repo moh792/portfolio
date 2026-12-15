@@ -9,7 +9,7 @@ No framework, no build step. Open `index.html` in a browser, or serve the folder
 - `index.html` — the overview page: work, about, contact
 - `hadayahome.html`, `a3melehh.html`, `loan-prediction.html`, `just-kick.html` — one page per project, each a slide deck you scroll or swipe through
 - `styles.css` — all styles
-- `shot-*.png` — screenshots of the projects running
+- images are inlined in the two project pages, so the site works offline
 
 ## Links
 
