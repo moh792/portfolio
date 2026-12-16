@@ -543,17 +543,22 @@ html.deck main { padding: 0; }
   .intro h1, .slide .wrap { translate: none !important; }
 }
 
-/* on a phone a 2:1 capture is a thumbnail, so the image slides get their own
-   horizontal scroll box and stay wide enough for the text inside to read */
+/* on a phone the deck was one screen of mostly air per slide, so the scale
+   comes down and the slides size to their content instead of the viewport */
 @media (max-width: 560px) {
-  .slide--shot .shot-link {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-  .slide--shot .shot-link img {
-    width: 960px;
-    max-width: none;
-    height: auto;
-  }
+  body { font-size: 15px; }
+  html.deck { scroll-snap-type: none; }
+  .slide, .slide--head, .slide--foot { min-height: 0; }
+  .slide { padding: 34px 0 32px; }
+  .slide--head { padding: 32px 0 40px; }
+  .slide--foot { padding: 38px 0 34px; }
+  .slide--shot { padding: 24px 0 22px; }
+  .slide--head h1 { font-size: clamp(1.4rem, 5.6vw, 2rem); }
+  .slide h2 { font-size: 0.95rem; }
+  .slide .lead, .slide p, .slide li { font-size: 0.95rem; }
+  .slide--head .back { margin-bottom: 16px; }
+  .cue { margin-top: 14px; }
+  .steps li { margin-bottom: 8px; }
+  .slide--shot .shot { max-width: 100%; }
+  .slide--shot .shot-link img { width: 100%; max-width: 100%; height: auto; }
 }
