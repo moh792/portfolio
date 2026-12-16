@@ -542,3 +542,18 @@ html.deck main { padding: 0; }
   .intro .band, .slide--head .band, .slide--foot .band,
   .intro h1, .slide .wrap { translate: none !important; }
 }
+
+/* on a phone a 2:1 capture is a thumbnail, so the image slides get their own
+   horizontal scroll box and stay wide enough for the text inside to read */
+@media (max-width: 560px) {
+  .slide--shot .shot-link {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide--shot .shot-link img {
+    width: 960px;
+    max-width: none;
+    height: auto;
+  }
+}
